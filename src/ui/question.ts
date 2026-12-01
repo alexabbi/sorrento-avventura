@@ -2,9 +2,9 @@ import type { Challenge } from '../challenges/types';
 import { recordAnswer } from '../challenges/engine';
 import { H, key, parseFrac } from '../challenges/frac';
 import { button, el, overlay } from './dom';
-import { NOME } from '../config';
+import { nome } from '../profili';
 
-const PRAISE = ['Esatto!', 'Perfetto!', `Grande ${NOME}!`, 'Giusto!', `Bravissima ${NOME}!`];
+const praise = () => ['Esatto!', 'Perfetto!', `Grande ${nome()}!`, 'Giusto!', `Bravissima ${nome()}!`];
 const ENCOURAGE = ['Quasi!', 'Non proprio…', 'Ci sei vicina!', 'Riproviamo la prossima!'];
 
 interface AskOptions {
@@ -36,7 +36,7 @@ export function ask(ch: Challenge, opts: AskOptions): Promise<boolean> {
     let done = false;
     const verdictOf = (ok: boolean, timeout: boolean, extra = '') => {
       const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
-      return `${timeout ? '⏰ Tempo scaduto!' : ok ? `✅ ${pick(PRAISE)}` : `❌ ${pick(ENCOURAGE)}`}${extra}`;
+      return `${timeout ? '⏰ Tempo scaduto!' : ok ? `✅ ${pick(praise())}` : `❌ ${pick(ENCOURAGE)}`}${extra}`;
     };
     const conclude = (ok: boolean, verdict: string) => {
       recordAnswer(ch, ok);
@@ -99,14 +99,16 @@ export function ask(ch: Challenge, opts: AskOptions): Promise<boolean> {
       ok.addEventListener('click', () => typed && !typed.endsWith('/') && finish(0));
     } else {
       // ── scelta multipla
-      const grid = el('div', 'q-opts');
+      // le risposte a parole possono essere lunghe: carattere più piccolo e, se serve, una per riga
+      const lunga = Math.max(...ch.options.map((o) => o.html.replace(/<[^>]+>/g, '').length));
+      const grid = el('div', `q-opts${lunga > 14 ? ' testo' : ''}${lunga > 40 ? ' riga' : ''}`);
       panel.appendChild(grid);
       const buttons = ch.options.map((o) => {
         const b = el('button', 'q-opt', o.html);
         grid.appendChild(b);
         return b;
       });
-      if (ch.options.length === 3) buttons[2].style.gridColumn = '1 / span 2';
+      if (ch.options.length === 3 && lunga <= 40) buttons[2].style.gridColumn = '1 / span 2';
       finish = (chosen) => {
         if (done) return;
         done = true;

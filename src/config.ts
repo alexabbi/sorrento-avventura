@@ -1,19 +1,11 @@
-/** Nome della protagonista: compare sopra la sua testa e nei dialoghi */
-export const NOME = 'Sara';
-
 /**
  * Impostazioni principali, pensate per essere cambiate a mano.
+ * Le giocatrici sono in src/profili.ts; le domande e gli argomenti da far uscire
+ * più spesso (contenuti/argomenti-attivi.json) sono nella cartella contenuti/.
  */
 
-/** Materie che il gioco usa. 'matematica' ha i generatori; le altre prendono le domande da content/banca.json */
-export const MATERIE_ATTIVE: string[] = ['matematica'];
-
-/**
- * Argomenti di matematica attivi (vuoto = tutti).
- * Utile per concentrarsi sulla verifica della settimana, es. ['op-moltiplicazione', 'op-divisione'].
- * Gli id sono in src/challenges/topics-math.ts
- */
-export const ARGOMENTI_ATTIVI: string[] = [];
+/** Quanto più spesso escono gli argomenti indicati in contenuti/argomenti-attivi.json */
+export const PESO_ARGOMENTI_ATTIVI = 4;
 
 /** Secondi per rispondere a una domanda durante il boss */
 export const TEMPO_DOMANDA_BOSS_SEC = 45;

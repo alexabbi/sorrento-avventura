@@ -7,7 +7,7 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "test": "tsx scripts/test-questions.ts"
+    "test": "tsx scripts/test-questions.ts && tsx scripts/test-salvataggi.ts && tsx scripts/test-mondo.ts && tsx scripts/test-costruzione.ts && tsx scripts/test-combattimento.ts"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

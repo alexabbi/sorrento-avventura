@@ -10,6 +10,8 @@ export interface Challenge {
   topic: string;
   seed: number;
   level: number;
+  /** quale domanda scritta a mano è (assente per i generatori) */
+  item?: string;
   prompt: string; // HTML
   options: Option[];
   explanation: string; // HTML, mostrata dopo la risposta
@@ -30,7 +32,8 @@ export interface Topic {
   id: string;
   materia: string;
   nome: string;
-  /** etichette usate dal gioco per chiedere "una domanda adatta a questo momento" */
+  /** etichette usate dal gioco per chiedere "una domanda adatta a questo momento"; nessuna = va sempre bene */
   tags: string[];
-  generate(rng: Rng, level: number): Generated;
+  /** `item`: se indicato (ripasso) ripropone proprio quella domanda, anche se il file è cambiato */
+  generate(rng: Rng, level: number, item?: string): Generated;
 }

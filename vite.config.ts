@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['apple-touch-icon.png'],
       manifest: {
-        name: "L'Isola dei Numeri",
-        short_name: 'Isola',
-        description: 'Esplora un isola 3D, apri i forzieri e sconfiggi il Re Slime risolvendo problemi di matematica.',
+        name: 'Sorrento Avventura',
+        short_name: 'Sorrento',
+        description: 'Esplora, aiuta i personaggi e supera le sfide rispondendo alle domande di scuola.',
         lang: 'it',
         display: 'standalone',
         orientation: 'any',

@@ -1,0 +1,296 @@
+{
+  "materia": "storia",
+  "argomento": "L'era primaria",
+  "fonte": "pag. 29, L'era primaria o paleozoica",
+  "aggiunto": "2026-12-01",
+  "domande": [
+    {
+      "sezione": "Quando",
+      "domanda": "Circa quanti milioni di anni fa <b>iniziò</b> l'era primaria?",
+      "risposte": ["600", "230", "400", "65"],
+      "unita": " milioni di anni fa",
+      "spiegazione": "L'era primaria va da circa <b>600</b> a circa 230 milioni di anni fa."
+    },
+    {
+      "sezione": "Quando",
+      "domanda": "Circa quanti milioni di anni fa <b>finì</b> l'era primaria?",
+      "risposte": ["230", "600", "400", "100"],
+      "unita": " milioni di anni fa",
+      "spiegazione": "L'era primaria finisce circa <b>230</b> milioni di anni fa: lì comincia l'era secondaria."
+    },
+    {
+      "sezione": "Quando",
+      "domanda": "Circa quanti milioni di anni fa l'ossigeno si diffuse nell'aria e la vita arrivò sulla terraferma?",
+      "risposte": ["400", "600", "230", "1000"],
+      "unita": " milioni di anni fa",
+      "spiegazione": "Circa <b>400 milioni di anni fa</b> accadde il fatto straordinario: l'ossigeno delle alghe si diffuse nell'aria."
+    },
+    {
+      "sezione": "Quando",
+      "domanda": "Come si chiama anche l'era primaria?",
+      "risposte": ["Era paleozoica", "Era mesozoica", "Era glaciale", "Era moderna"],
+      "spiegazione": "Era primaria = era <b>paleozoica</b>."
+    },
+    {
+      "sezione": "Quando",
+      "domanda": "Quale era viene <b>dopo</b> l'era primaria?",
+      "risposte": ["L'era secondaria o mesozoica", "L'era paleozoica", "L'era quaternaria", "La preistoria"],
+      "spiegazione": "Dopo l'era primaria, 230 milioni di anni fa, inizia l'<b>era secondaria o mesozoica</b>."
+    },
+    {
+      "sezione": "Quando",
+      "domanda": "Com'è descritta l'era primaria all'inizio della pagina?",
+      "risposte": ["Un periodo di grandi cambiamenti", "Un periodo in cui non cambiò niente", "Il periodo dei dinosauri", "Il periodo dei primi uomini"],
+      "spiegazione": "L'era primaria fu un periodo di <b>grandi cambiamenti</b>."
+    },
+    {
+      "sezione": "La vita nei mari",
+      "domanda": "Dove comparvero i primi organismi pluricellulari?",
+      "risposte": ["Nelle acque dei mari", "Sulla terraferma", "Nei deserti", "Sulle montagne"],
+      "spiegazione": "Comparvero <b>nelle acque dei mari</b>."
+    },
+    {
+      "sezione": "La vita nei mari",
+      "domanda": "Che cosa vuol dire <b>pluricellulare</b>?",
+      "risposte": ["Formato da più cellule", "Formato da una sola cellula", "Che vive sulla terra", "Che ha le squame"],
+      "spiegazione": "Gli organismi pluricellulari sono esseri più complessi, <b>formati da più cellule</b>."
+    },
+    {
+      "sezione": "La vita nei mari",
+      "domanda": "Quale di questi è un organismo pluricellulare comparso nei mari dell'era primaria?",
+      "risposte": ["La medusa", "Il dinosauro", "Il cavallo", "L'aquila"],
+      "spiegazione": "Nei mari comparvero <b>spugne, meduse, stelle marine e vermi</b>."
+    },
+    {
+      "sezione": "La vita nei mari",
+      "domanda": "Quale di questi animali <b>NON</b> è citato tra i primi organismi dei mari?",
+      "risposte": ["Il delfino", "La spugna", "La stella marina", "Il verme"],
+      "spiegazione": "Il libro cita spugne, meduse, stelle marine e vermi. Il <b>delfino</b> è arrivato moltissimo tempo dopo!"
+    },
+    {
+      "sezione": "La vita nei mari",
+      "domanda": "Che cosa sono gli animali <b>invertebrati</b>?",
+      "risposte": ["Animali senza scheletro osseo", "Animali con le squame", "Animali che volano", "Animali con lo scheletro osseo"],
+      "spiegazione": "Invertebrati = animali <b>senza scheletro osseo</b>."
+    },
+    {
+      "sezione": "La vita nei mari",
+      "domanda": "Spugne, meduse, stelle marine e vermi erano animali…",
+      "risposte": ["invertebrati", "vertebrati", "anfibi", "rettili"],
+      "spiegazione": "Erano animali <b>invertebrati</b>, cioè senza scheletro osseo."
+    },
+    {
+      "sezione": "La vita nei mari",
+      "domanda": "Quali animali dei mari antichi erano protetti da una <b>corazza</b>?",
+      "risposte": ["I trilobiti", "Le meduse", "Le spugne", "I vermi"],
+      "spiegazione": "Alcuni invertebrati erano protetti da una corazza, come i <b>trilobiti</b>."
+    },
+    {
+      "sezione": "La vita nei mari",
+      "domanda": "I trilobiti avevano lo scheletro osseo?",
+      "risposte": ["No, avevano una corazza", "Sì, come i pesci", "Sì, come i rettili", "No, avevano le piume"],
+      "spiegazione": "I trilobiti erano invertebrati: niente scheletro osseo, ma <b>una corazza</b>."
+    },
+    {
+      "sezione": "I pesci",
+      "domanda": "Quali furono i primi <b>vertebrati</b>?",
+      "risposte": ["I pesci", "Gli insetti", "Le meduse", "I trilobiti"],
+      "spiegazione": "Dopo milioni di anni, nei mari comparvero i primi vertebrati: i <b>pesci</b>."
+    },
+    {
+      "sezione": "I pesci",
+      "domanda": "Dove comparvero i primi pesci?",
+      "risposte": ["Nei mari", "Nei fiumi di montagna", "Sulla terraferma", "Nelle grotte"],
+      "spiegazione": "Comparvero <b>sempre nei mari</b>, come gli invertebrati prima di loro."
+    },
+    {
+      "sezione": "I pesci",
+      "domanda": "Che cosa potevano fare i pesci invece di strisciare?",
+      "risposte": ["Nuotare", "Volare", "Correre", "Saltare sugli alberi"],
+      "spiegazione": "I pesci potevano <b>nuotare</b> invece di strisciare."
+    },
+    {
+      "sezione": "I pesci",
+      "domanda": "Che cosa vuol dire <b>vertebrato</b>?",
+      "risposte": ["Animale con lo scheletro osseo", "Animale senza scheletro", "Animale con la corazza", "Animale con una sola cellula"],
+      "spiegazione": "I vertebrati hanno lo <b>scheletro osseo</b> (il contrario degli invertebrati)."
+    },
+    {
+      "sezione": "Ossigeno e terraferma",
+      "domanda": "Chi produceva l'<b>ossigeno</b> che si diffuse nell'aria?",
+      "risposte": ["Le alghe", "I pesci", "I vulcani", "I trilobiti"],
+      "spiegazione": "L'ossigeno era prodotto dalle <b>alghe</b>."
+    },
+    {
+      "sezione": "Ossigeno e terraferma",
+      "domanda": "Che cosa successe quando l'ossigeno si diffuse nell'aria?",
+      "risposte": ["La vita si sviluppò anche sulla terraferma", "I mari si seccarono", "Arrivarono i dinosauri", "Sparirono tutti i pesci"],
+      "spiegazione": "Con l'ossigeno nell'aria la vita si sviluppò anche sulla <b>terraferma</b>."
+    },
+    {
+      "sezione": "Ossigeno e terraferma",
+      "domanda": "Quali esseri viventi nacquero per primi sulla terraferma?",
+      "risposte": ["Le piante", "I rettili", "Gli anfibi", "I pesci"],
+      "spiegazione": "Sulla terraferma nacquero per prime le <b>piante</b>."
+    },
+    {
+      "sezione": "Ossigeno e terraferma",
+      "domanda": "Chi furono i primi <b>animali terrestri</b>?",
+      "risposte": ["Gli insetti", "I rettili", "Gli anfibi", "I trilobiti"],
+      "spiegazione": "La presenza delle piante permise lo sviluppo dei primi animali terrestri: gli <b>insetti</b>."
+    },
+    {
+      "sezione": "Ossigeno e terraferma",
+      "domanda": "Che cosa permise lo sviluppo dei primi insetti?",
+      "risposte": ["La presenza delle piante", "Il freddo", "L'arrivo dei pesci", "I vulcani"],
+      "spiegazione": "Fu la <b>presenza delle piante</b> a permettere lo sviluppo degli insetti."
+    },
+    {
+      "sezione": "Anfibi e rettili",
+      "domanda": "Da quali animali derivano i primi anfibi?",
+      "risposte": ["Da alcuni pesci", "Dagli insetti", "Dalle meduse", "Dai rettili"],
+      "spiegazione": "<b>Alcuni pesci</b> si adattarono a vivere sulla terra: comparvero così i primi anfibi."
+    },
+    {
+      "sezione": "Anfibi e rettili",
+      "domanda": "Che cosa sono gli <b>anfibi</b>?",
+      "risposte": ["Animali che vivono sia nell'acqua sia sulla terra", "Animali che vivono solo nell'acqua", "Animali che volano", "Piante della terraferma"],
+      "spiegazione": "Gli anfibi sono animali in grado di vivere <b>sia nell'acqua sia sulla terra</b>."
+    },
+    {
+      "sezione": "Anfibi e rettili",
+      "domanda": "Alcuni anfibi si adattarono <b>completamente</b> alla terraferma. Che animali diventarono?",
+      "risposte": ["I primi rettili", "I primi pesci", "I primi insetti", "Le prime meduse"],
+      "spiegazione": "Erano i primi <b>rettili</b>."
+    },
+    {
+      "sezione": "Anfibi e rettili",
+      "domanda": "Di che cosa si coprì il corpo dei primi rettili?",
+      "risposte": ["Di squame", "Di piume", "Di pelo", "Di una corazza come i trilobiti"],
+      "spiegazione": "Il loro corpo si coprì di <b>squame</b>."
+    },
+    {
+      "sezione": "Anfibi e rettili",
+      "domanda": "Con che cosa respiravano i primi rettili?",
+      "risposte": ["Solo con i polmoni", "Con le branchie", "Con la pelle", "Sia con branchie sia con polmoni"],
+      "spiegazione": "I rettili iniziarono a respirare <b>solo con i polmoni</b>."
+    },
+    {
+      "sezione": "Anfibi e rettili",
+      "domanda": "Com'era la Terra alla <b>fine</b> dell'era primaria?",
+      "risposte": ["Ricoperta di vegetazione ricchissima e abitata da molte forme di vita", "Completamente coperta di ghiaccio", "Un deserto senza vita", "Tutta coperta dal mare"],
+      "spiegazione": "Alla fine dell'era primaria la Terra era ricoperta da una <b>vegetazione ricchissima</b> e abitata da molte e diverse forme di vita."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Chi è comparso <b>per primo</b> sul nostro pianeta?",
+      "risposte": ["I batteri", "Le alghe", "Le spugne", "I pesci"],
+      "spiegazione": "L'ordine è: <b>batteri</b> → alghe → spugne e meduse → pesci → piante terrestri → insetti → anfibi → rettili."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Nell'ordine di comparsa, in che posizione vengono i <b>pesci</b>? (1 = primi)",
+      "risposte": ["4", "2", "6", "8"],
+      "unita": "°",
+      "spiegazione": "Batteri 1, alghe 2, spugne e meduse 3, <b>pesci 4</b>, piante terrestri 5, insetti 6, anfibi 7, rettili 8."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Nell'ordine di comparsa, in che posizione vengono le <b>piante terrestri</b>? (1 = primi)",
+      "risposte": ["5", "2", "3", "7"],
+      "unita": "°",
+      "spiegazione": "Batteri 1, alghe 2, spugne e meduse 3, pesci 4, <b>piante terrestri 5</b>, insetti 6, anfibi 7, rettili 8."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Nell'ordine di comparsa, in che posizione vengono gli <b>insetti</b>? (1 = primi)",
+      "risposte": ["6", "4", "8", "1"],
+      "unita": "°",
+      "spiegazione": "Batteri 1, alghe 2, spugne e meduse 3, pesci 4, piante terrestri 5, <b>insetti 6</b>, anfibi 7, rettili 8."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Chi è comparso <b>per ultimo</b> nell'era primaria?",
+      "risposte": ["I rettili", "Gli anfibi", "Gli insetti", "I pesci"],
+      "spiegazione": "Gli ultimi sono i <b>rettili</b>, nati da anfibi che si adattarono del tutto alla terraferma."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Chi è comparso <b>prima</b>?",
+      "risposte": ["Le alghe", "Le piante terrestri", "Gli insetti", "Gli anfibi"],
+      "spiegazione": "Le <b>alghe</b> (2) vengono subito dopo i batteri, molto prima delle piante sulla terra."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Chi è comparso <b>prima</b>?",
+      "risposte": ["Le spugne e le meduse", "I pesci", "Gli insetti", "I rettili"],
+      "spiegazione": "<b>Spugne e meduse</b> (3) vengono prima dei pesci (4)."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Chi è comparso <b>dopo</b> gli insetti?",
+      "risposte": ["I primi anfibi", "Le piante terrestri", "I pesci", "Le alghe"],
+      "spiegazione": "Dopo gli insetti (6) vengono i <b>primi anfibi</b> (7) e poi i rettili (8)."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Quale sequenza è <b>giusta</b>?",
+      "risposte": ["pesci → anfibi → rettili", "rettili → anfibi → pesci", "anfibi → pesci → rettili", "rettili → pesci → anfibi"],
+      "spiegazione": "Prima i <b>pesci</b>, poi alcuni diventano <b>anfibi</b>, poi alcuni anfibi diventano <b>rettili</b>."
+    },
+    {
+      "sezione": "Ordine di comparsa",
+      "domanda": "Quale sequenza è <b>giusta</b>?",
+      "risposte": ["alghe → piante terrestri → insetti", "insetti → piante terrestri → alghe", "piante terrestri → alghe → insetti", "insetti → alghe → piante terrestri"],
+      "spiegazione": "Prima le <b>alghe</b> nei mari, poi le <b>piante</b> sulla terra, poi gli <b>insetti</b> che vivevano grazie alle piante."
+    },
+    {
+      "sezione": "Vero o falso",
+      "domanda": "Vero o falso? <br><i>I primi pesci comparvero sulla terraferma.</i>",
+      "risposte": ["Falso", "Vero"],
+      "spiegazione": "<b>Falso</b>: i pesci comparvero nei mari."
+    },
+    {
+      "sezione": "Vero o falso",
+      "domanda": "Vero o falso? <br><i>Gli anfibi possono vivere sia nell'acqua sia sulla terra.</i>",
+      "risposte": ["Vero", "Falso"],
+      "spiegazione": "<b>Vero</b>: è proprio quello che vuol dire anfibio."
+    },
+    {
+      "sezione": "Vero o falso",
+      "domanda": "Vero o falso? <br><i>Le meduse sono animali vertebrati.</i>",
+      "risposte": ["Falso", "Vero"],
+      "spiegazione": "<b>Falso</b>: le meduse sono invertebrati, senza scheletro osseo."
+    },
+    {
+      "sezione": "Vero o falso",
+      "domanda": "Vero o falso? <br><i>Gli insetti sono comparsi prima delle piante.</i>",
+      "risposte": ["Falso", "Vero"],
+      "spiegazione": "<b>Falso</b>: prima le piante, e proprio grazie a loro si svilupparono gli insetti."
+    },
+    {
+      "sezione": "Vero o falso",
+      "domanda": "Vero o falso? <br><i>I rettili respirano solo con i polmoni.</i>",
+      "risposte": ["Vero", "Falso"],
+      "spiegazione": "<b>Vero</b>."
+    },
+    {
+      "sezione": "Vero o falso",
+      "domanda": "Vero o falso? <br><i>I trilobiti erano protetti da una corazza.</i>",
+      "risposte": ["Vero", "Falso"],
+      "spiegazione": "<b>Vero</b>: erano invertebrati con la corazza."
+    },
+    {
+      "sezione": "Vero o falso",
+      "domanda": "Vero o falso? <br><i>L'era primaria durò da 600 a 230 milioni di anni fa.</i>",
+      "risposte": ["Vero", "Falso"],
+      "spiegazione": "<b>Vero</b>: circa da 600 a circa 230 milioni di anni fa."
+    },
+    {
+      "sezione": "Vero o falso",
+      "domanda": "Vero o falso? <br><i>L'ossigeno nell'aria fu prodotto dai pesci.</i>",
+      "risposte": ["Falso", "Vero"],
+      "spiegazione": "<b>Falso</b>: lo produssero le alghe."
+    }
+  ]
+}

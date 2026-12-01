@@ -1,0 +1,7 @@
+{
+  "nemici": [
+    { "id": "scartoffia", "nome": "Scartoffia", "aspetto": "foglio", "quando": "sempre", "vita": 2, "danno": 1, "velocita": 3.2, "vista": 7, "premio": 1 },
+    { "id": "timbrone", "nome": "Timbrone", "aspetto": "timbro", "quando": "sempre", "vita": 4, "danno": 1, "velocita": 2.6, "vista": 7, "premio": 2 },
+    { "id": "ombretta", "nome": "Ombretta", "aspetto": "ombra", "quando": "notte", "vita": 3, "danno": 1, "velocita": 3.8, "vista": 8, "premio": 2 }
+  ]
+}

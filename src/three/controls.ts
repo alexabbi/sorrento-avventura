@@ -4,13 +4,15 @@ import { el, ui } from '../ui/dom';
  * Comandi touch stile giochi 3D per telefono:
  *  - metà sinistra dello schermo: joystick che compare dove appoggi il pollice
  *  - metà destra: trascina per girare la telecamera
- *  - pulsanti: salto e azione (Parla / Apri…)
- * Su computer: WASD o frecce, spazio, E, trascinamento col mouse.
+ *  - pulsanti: salto, azione (Parla / Apri…) e, vicino ai nemici, spada e arco
+ * Su computer: WASD o frecce, spazio, E, F (spada), R (arco), trascinamento col mouse.
  */
 export class Controls {
   move = { x: 0, y: 0 };
   jumpPressed = false; // vero per un frame quando premi
   actionPressed = false;
+  swordPressed = false;
+  bowPressed = false;
   look = { dx: 0, dy: 0 };
   private keys = new Set<string>();
   private layer: HTMLDivElement;
@@ -22,6 +24,8 @@ export class Controls {
   private lookLast = { x: 0, y: 0 };
   readonly actionBtn: HTMLButtonElement;
   private jumpBtn: HTMLButtonElement;
+  private swordBtn: HTMLButtonElement;
+  private bowBtn: HTMLButtonElement;
   enabled = true;
 
   constructor() {
@@ -33,7 +37,10 @@ export class Controls {
     this.jumpBtn = el('button', 'ctl3 jump', '⤒');
     this.actionBtn = el('button', 'ctl3 action', '');
     this.actionBtn.style.display = 'none';
-    ui().append(this.layer, this.jumpBtn, this.actionBtn);
+    this.swordBtn = el('button', 'ctl3 sword', '⚔️');
+    this.bowBtn = el('button', 'ctl3 bow', '🏹');
+    this.setCombat(false, false);
+    ui().append(this.layer, this.jumpBtn, this.actionBtn, this.swordBtn, this.bowBtn);
 
     this.layer.addEventListener('pointerdown', this.down);
     window.addEventListener('pointermove', this.moveH);
@@ -47,6 +54,8 @@ export class Controls {
       });
     press(this.jumpBtn, () => (this.jumpPressed = true));
     press(this.actionBtn, () => (this.actionPressed = true));
+    press(this.swordBtn, () => (this.swordPressed = true));
+    press(this.bowBtn, () => (this.bowPressed = true));
     window.addEventListener('keydown', this.kd);
     window.addEventListener('keyup', this.ku);
   }
@@ -96,6 +105,8 @@ export class Controls {
     if (!this.enabled) return;
     this.keys.add(e.code);
     if (e.code === 'Space') this.jumpPressed = true;
+    if (e.code === 'KeyF') this.swordPressed = true;
+    if (e.code === 'KeyR') this.bowPressed = true;
     if (e.code === 'KeyE' || e.code === 'Enter') this.actionPressed = true;
   };
   private ku = (e: KeyboardEvent) => this.keys.delete(e.code);
@@ -121,11 +132,17 @@ export class Controls {
     this.actionBtn.style.display = 'block';
   }
 
+  /** Mostra i pulsanti per combattere solo quando servono. */
+  setCombat(sword: boolean, bow: boolean) {
+    this.swordBtn.style.display = sword ? 'block' : 'none';
+    this.bowBtn.style.display = bow ? 'block' : 'none';
+  }
+
   reset() {
     this.move.x = this.move.y = 0;
     this.stickId = this.lookId = null;
     this.stickBase.style.display = 'none';
-    this.jumpPressed = this.actionPressed = false;
+    this.jumpPressed = this.actionPressed = this.swordPressed = this.bowPressed = false;
     this.look.dx = this.look.dy = 0;
     this.keys.clear();
   }
@@ -139,5 +156,7 @@ export class Controls {
     this.layer.remove();
     this.jumpBtn.remove();
     this.actionBtn.remove();
+    this.swordBtn.remove();
+    this.bowBtn.remove();
   }
 }

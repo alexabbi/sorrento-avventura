@@ -1,0 +1,339 @@
+{
+  "personaggi": [
+    {
+      "id": "nonna", "nome": "Nonna Filomena", "icona": "👵", "luogo": "piazza-lauro", "x": -5, "z": 6, "gira": 30,
+      "aspetto": { "pelle": "#f1c39a", "maglia": "#b05aa0", "pantaloni": "#5a4a6a", "capelli": "#e8e8ee" },
+      "frase": "Che bella giornata, {nome}! A Sorrento c'è sempre qualcuno da aiutare.",
+      "missione": {
+        "ordine": 70, "tipo": "raccogli", "tag": ["frazioni", "operazioni"],
+        "richiesta": "{nome}, il mio gatto <b>Misù</b> 🐱 è scappato! L'hanno visto in un <b>vicolo nascosto</b>: si entra dal belvedere. Dev'essere salito in cima alle casse…",
+        "obiettivo": "Trova Misù 🐱 nel vicolo nascosto, dal belvedere",
+        "ritorno": "Misù! 😻 Per festeggiare, una domanda e poi un regalo.",
+        "successo": "Ecco un <b>fiocco portafortuna</b> 🎀 (puoi toglierlo dal negozio di Danilo). Adesso <b>Papà</b> vuole sfidarti: è qui in piazza!",
+        "premio": { "monete": 10, "oggetto": "fiocco" },
+        "oggetto": { "icona": "🐱", "nome": "Misù" },
+        "punti": [{ "luogo": "belvedere", "x": -11, "y": 4.8, "z": 11.5 }]
+      }
+    },
+    {
+      "id": "danilo", "nome": "Danilo", "icona": "🛒", "luogo": "piazza-lauro", "x": 11, "z": -10.5, "gira": 0, "ruolo": "negozio",
+      "aspetto": { "pelle": "#c8875a", "maglia": "#2f9a6a", "pantaloni": "#2a3a5a", "capelli": "#1a1a1a" },
+      "frase": "Benvenuta!"
+    },
+    {
+      "id": "neva", "nome": "Neva", "icona": "📚", "luogo": "scuola", "x": -2, "z": 3, "gira": 90,
+      "aspetto": { "pelle": "#f6d0b0", "maglia": "#5ad8c8", "pantaloni": "#ffffff", "capelli": "#d8a040", "capelliLunghi": true },
+      "frase": "Ciao {nome}! Ti piace il cortile della scuola?",
+      "missione": {
+        "ordine": 20, "tipo": "raccogli", "tag": ["operazioni", "frazioni"],
+        "richiesta": "Ciao {nome}! Un colpo di vento ha fatto volare <b>5 libri</b> 📚 della biblioteca in tutto il cortile. Uno è finito perfino sui cubi colorati! Mi aiuti a ritrovarli?",
+        "obiettivo": "Trova i libri 📚 nel cortile della scuola ({n}/{tot})",
+        "ritorno": "Li hai trovati tutti! Prima di rimetterli a posto, una domanda.",
+        "successo": "Grazie, la biblioteca è di nuovo in ordine! Ora <b>Lorenzo</b> ha voglia di giocare: è qui nel cortile.",
+        "premio": { "monete": 10 },
+        "oggetto": { "icona": "📚", "nome": "Libro" },
+        "punti": [
+          { "luogo": "scuola", "x": -5, "z": -5 },
+          { "luogo": "scuola", "x": 11, "z": -11 },
+          { "luogo": "scuola", "x": -4, "z": 11 },
+          { "luogo": "scuola", "x": 10, "z": 11 },
+          { "luogo": "scuola", "x": -1, "y": 2.6, "z": -12 }
+        ]
+      }
+    },
+    {
+      "id": "lorenzo", "nome": "Lorenzo", "icona": "🙈", "luogo": "scuola", "x": 7, "z": 8, "gira": 180,
+      "aspetto": { "pelle": "#e8b890", "maglia": "#ffc928", "pantaloni": "#3a3a8a", "capelli": "#6a3a1a" },
+      "frase": "Sono il campione di nascondino di Sorrento!",
+      "missione": {
+        "ordine": 30, "tipo": "nascondino", "tag": ["veloce"],
+        "richiesta": "Giochiamo a <b>nascondino</b>, {nome}? Devi trovarmi <b>3 volte</b>. Ti do un indizio: resto sempre tra la scuola, il corso e la piazza!",
+        "obiettivo": "Trova Lorenzo 🙈 ({n}/{tot})",
+        "ritorno": "Mi hai trovato sempre! Adesso la sfida finale: una domanda veloce.",
+        "successo": "Sei troppo brava! 😜 Ah, <b>Vittorio</b> ha perso il pallone: è qui vicino ai cubi colorati.",
+        "premio": { "monete": 10 },
+        "punti": [
+          { "luogo": "scuola", "x": -14, "z": 17.5 },
+          { "luogo": "piazza-lauro", "x": -16, "z": -14 },
+          { "luogo": "corso-italia", "x": 22, "z": -4.6 }
+        ]
+      }
+    },
+    {
+      "id": "vittorio", "nome": "Vittorio", "icona": "⚽", "luogo": "scuola", "x": 7, "z": -7, "gira": -90,
+      "aspetto": { "pelle": "#d8a070", "maglia": "#2a8ae0", "pantaloni": "#1a1a1a", "capelli": "#2a1a10", "scarpe": "#ffffff" },
+      "frase": "Ciao {nome}! Dopo facciamo una partita? ⚽",
+      "missione": {
+        "ordine": 40, "tipo": "raccogli", "tag": ["geometria", "veloce"],
+        "richiesta": "{nome}! Io e Armando abbiamo tirato troppo forte: il <b>pallone</b> ⚽ è finito in cima ai <b>cubi colorati</b>. Riesci a saltare fin lassù?",
+        "obiettivo": "Sali sui cubi colorati e prendi il pallone ⚽",
+        "ritorno": "Evviva, il pallone! Una domanda e poi si gioca!",
+        "successo": "Gol! ⚽ <b>Zio Savio</b> ti cercava in piazza Lauro: ha qualcosa da consegnare.",
+        "premio": { "monete": 10 },
+        "oggetto": { "icona": "⚽", "nome": "Pallone" },
+        "punti": [{ "luogo": "scuola", "x": 3, "y": 5.2, "z": -12 }]
+      }
+    },
+    {
+      "id": "armando", "nome": "Armando", "icona": "⚽", "luogo": "scuola", "x": 10, "z": -5.5, "gira": -90,
+      "aspetto": { "pelle": "#f0c098", "maglia": "#e02a2a", "pantaloni": "#1a1a1a", "capelli": "#b07030", "scarpe": "#ffffff" },
+      "frase": "Il tiro non era mio, era di Vittorio! 😅"
+    },
+    {
+      "id": "savio", "nome": "Zio Savio", "icona": "📦", "luogo": "piazza-lauro", "x": -9, "z": -11, "gira": 45,
+      "aspetto": { "pelle": "#e0a878", "maglia": "#6a8a3a", "pantaloni": "#5a4030", "capelli": "#9a9a9a" },
+      "frase": "Ciao {nome}! Quanta gente oggi in piazza.",
+      "missione": {
+        "ordine": 50, "tipo": "porta", "tag": ["frazioni", "operazioni"], "destinatario": "emanuele",
+        "richiesta": "Ciao {nome}! Mi fai un favore? Porta questo sacco di farina 📦 a <b>Zio Emanuele</b>, il pizzaiolo. La pizzeria è a est della piazza.",
+        "obiettivo": "Porta la farina 📦 a Zio Emanuele, in pizzeria",
+        "ritorno": "La farina! Arrivi proprio in tempo, {nome}. Una domanda e comincio a impastare.",
+        "successo": "Perfetto, l'impasto è pronto! Però mi manca ancora qualcosa… parla di nuovo con me!",
+        "premio": { "monete": 10 },
+        "oggetto": { "icona": "📦", "nome": "Farina" }
+      }
+    },
+    {
+      "id": "emanuele", "nome": "Zio Emanuele", "icona": "🍕", "luogo": "pizzeria", "x": 3, "z": 0, "gira": -90,
+      "aspetto": { "pelle": "#d8a070", "maglia": "#ffffff", "pantaloni": "#e0453c", "capelli": "#2a2a2a" },
+      "frase": "Il segreto della pizza? La pazienza! 🍕",
+      "missione": {
+        "ordine": 60, "tipo": "raccogli", "tag": ["frazioni"],
+        "richiesta": "Mi servono <b>5 pomodori</b> 🍅 per la salsa, ma la cassetta si è rovesciata vicino alla pizzeria. Me li raccogli?",
+        "obiettivo": "Raccogli i pomodori 🍅 per Zio Emanuele ({n}/{tot})",
+        "ritorno": "Che pomodori! Mentre inforno la pizza, rispondi a una domanda.",
+        "successo": "Ecco la tua fetta! 🍕 <b>Nonna Filomena</b> ti aspetta in piazza Lauro: sembrava preoccupata.",
+        "premio": { "monete": 10, "cristalli": 1 },
+        "oggetto": { "icona": "🍅", "nome": "Pomodoro" },
+        "punti": [
+          { "luogo": "pizzeria", "x": -8, "z": -11 },
+          { "luogo": "pizzeria", "x": 5, "z": -13 },
+          { "luogo": "pizzeria", "x": 4, "z": 13 },
+          { "luogo": "pizzeria", "x": -8, "z": 14 },
+          { "luogo": "pizzeria", "x": -4, "z": 0 }
+        ]
+      }
+    },
+    {
+      "id": "mamma", "nome": "Mamma", "icona": "👩", "luogo": "piazza-lauro", "x": 6, "z": 6, "gira": -30,
+      "aspetto": { "pelle": "#f3c9a4", "maglia": "#e0453c", "pantaloni": "#2d3a6a", "capelli": "#4a2a1a", "capelliLunghi": true },
+      "frase": "Sono fiera di te, {nome}! 💖",
+      "missione": {
+        "ordine": 10, "tipo": "raccogli", "tag": ["frazioni"],
+        "richiesta": "Ciao <b>{nome}</b>, benvenuta a <b>Sorrento</b>!<br>È successo un guaio: il <b>sindaco</b>, brontolone e un po' buffo, si è chiuso nella limonaia e vuole tutti i limoni per sé!<br><br>Per la mia limonata me ne servono <b>6</b> 🍋: sono rotolati in giro. Mi aiuti?",
+        "obiettivo": "Raccogli i limoni 🍋 per la Mamma ({n}/{tot})",
+        "ritorno": "Che limoni profumati! Rispondi a una domanda e la limonata è pronta.",
+        "successo": "Buonissima! Per fermare il sindaco dovrai aiutare un po' di amici in città. Comincia da <b>Neva</b>, nel cortile della scuola!",
+        "premio": { "monete": 10 },
+        "oggetto": { "icona": "🍋", "nome": "Limone" },
+        "punti": [
+          { "luogo": "piazza-lauro", "x": -15, "z": 2 },
+          { "luogo": "piazza-lauro", "x": 15, "z": -2 },
+          { "luogo": "piazza-lauro", "x": 3, "z": -13 },
+          { "luogo": "piazza-lauro", "x": -3, "z": 15 },
+          { "luogo": "pizzeria", "x": -9, "z": 10 },
+          { "luogo": "corso-italia", "x": -20, "z": -5 }
+        ]
+      }
+    },
+    {
+      "id": "papa", "nome": "Papà", "icona": "🏃", "luogo": "piazza-lauro", "x": 9.5, "z": 13.5, "gira": 200,
+      "aspetto": { "pelle": "#8a5a3a", "maglia": "#3fcf6a", "pantaloni": "#ffffff", "capelli": "#1a1a1a", "scarpe": "#ff3c3c" },
+      "frase": "Mi alleno tutti i giorni per batterti! 😎",
+      "missione": {
+        "ordine": 80, "tipo": "corsa", "tag": ["veloce"], "secondi": 65,
+        "richiesta": "Ehi {nome}, scommetto che non ce la fai 😎<br>Fai il <b>giro di Sorrento</b> passando in ordine dentro tutti gli <b>anelli</b> 🟡 in meno di <b>{secondi} secondi</b>!<br><small>Segui la freccia gialla.</small>",
+        "obiettivo": "Vinci la corsa di Papà 🏁",
+        "ritorno": "Incredibile, ce l'hai fatta! Per la medaglia manca solo una domanda.",
+        "successo": "🏅 La medaglia è tua! <b>{sorella}</b> ti aspetta al belvedere, davanti al Vesuvio.",
+        "premio": { "monete": 15 },
+        "punti": [
+          { "luogo": "piazza-lauro", "x": 5, "z": -13 },
+          { "luogo": "belvedere", "x": 14, "z": 15 },
+          { "luogo": "belvedere", "x": 14, "z": 1.5 },
+          { "luogo": "belvedere", "x": 32, "z": 1.5 },
+          { "luogo": "belvedere", "x": 34.4, "z": 13.5 },
+          { "luogo": "limonaia", "x": -14, "z": 15 },
+          { "luogo": "pizzeria", "x": -5, "z": -12 },
+          { "luogo": "pizzeria", "x": -4, "z": 3 },
+          { "luogo": "pizzeria", "x": -6, "z": 12 },
+          { "luogo": "corso-italia", "x": 18, "z": 0 },
+          { "luogo": "corso-italia", "x": 0, "z": 0 }
+        ]
+      }
+    },
+    {
+      "id": "sorella", "nome": "{sorella}", "icona": "🌸", "luogo": "belvedere", "x": 14, "z": -2, "gira": 0,
+      "aspetto": "sorella",
+      "frase": "Guarda che bello il Vesuvio da qui, {nome}!",
+      "missione": {
+        "ordine": 90, "tipo": "parla", "tag": ["frazioni", "geometria"], "domande": 2,
+        "richiesta": "{nome}, eccoti! Sto preparando la <b>festa dei limoni</b> 🍋. Se rispondiamo insieme a <b>2 domande</b>, finiamo gli striscioni!",
+        "obiettivo": "Aiuta {sorella} con gli striscioni ({n}/{tot})",
+        "ritorno": "Continuiamo con gli striscioni!",
+        "successo": "Siamo una squadra fortissima! 💛 Manca solo il sindaco: vai da <b>Nonno Peppino</b>, davanti al cancello della limonaia.",
+        "premio": { "monete": 10, "cristalli": 1 }
+      }
+    },
+    {
+      "id": "peppino", "nome": "Nonno Peppino", "icona": "🔑", "luogo": "limonaia", "x": -7, "z": 15, "gira": 0,
+      "aspetto": { "pelle": "#d09060", "maglia": "#3a3a3a", "pantaloni": "#6a4a2a", "capelli": "#e8e8ee" },
+      "frase": "Che profumo di limoni, {nome}! C'è sempre qualcuno da aiutare in città.",
+      "missione": {
+        "ordine": 100, "tipo": "parla", "tag": ["veloce"], "domande": 3,
+        "richiesta": "Dietro questo cancello c'è il <b>sindaco</b>. Ci sono <b>3 lucchetti</b> 🔒: ogni risposta giusta ne apre uno. Pronta, {nome}?",
+        "obiettivo": "Apri i lucchetti della limonaia 🔒 ({n}/{tot})",
+        "ritorno": "Passiamo al prossimo lucchetto!",
+        "successo": "Il cancello è aperto! Il sindaco ti aspetta in mezzo alla limonaia. Se vuoi una spada o uno scudo, passa prima da <b>Danilo</b>. In bocca al lupo!",
+        "premio": { "monete": 10 },
+        "dopo": "Il cancello è aperto. In bocca al lupo con il sindaco, {nome}!"
+      }
+    },
+    {
+      "id": "michela", "nome": "Michela", "icona": "🎈", "luogo": "piazza-tasso", "x": 13, "z": -5, "gira": 0,
+      "aspetto": { "pelle": "#f6c8a8", "maglia": "#ffa0c0", "pantaloni": "#5a5ad8", "capelli": "#2a1a10", "capelliLunghi": true },
+      "frase": "Piazza Tasso è sempre piena di vita, {nome}!",
+      "missione": {
+        "ordine": 210, "tipo": "raccogli", "tag": ["frazioni", "operazioni"],
+        "richiesta": "Ciao {nome}, benvenuta in <b>piazza Tasso</b>! Il sindaco ha perso la limonaia, ma il suo <b>Grande Timbro</b> è scappato e qui vieta tutto: perfino i palloncini!<br><br>Ne ha fatti volare via <b>6</b> 🎈. Alcuni sono finiti su corso Italia. Me li riporti?",
+        "obiettivo": "Ritrova i palloncini 🎈 di Michela ({n}/{tot})",
+        "ritorno": "Ci sono tutti! Prima di gonfiarli di nuovo, una domanda.",
+        "successo": "Che belli! 🎈 <b>Giorgia</b>, vicino al museo, cerca qualcuno per una consegna speciale.",
+        "premio": { "monete": 12 },
+        "oggetto": { "icona": "🎈", "nome": "Palloncino" },
+        "punti": [
+          { "luogo": "piazza-tasso", "x": 1, "z": -13 },
+          { "luogo": "piazza-tasso", "x": 16, "z": 5 },
+          { "luogo": "piazza-tasso", "x": -7, "z": 5 },
+          { "luogo": "piazza-tasso", "x": 18, "z": -10.5 },
+          { "luogo": "corso-italia", "x": -50, "z": -4.5 },
+          { "luogo": "corso-italia", "x": -24, "z": 2 }
+        ]
+      }
+    },
+    {
+      "id": "giorgia", "nome": "Giorgia", "icona": "💌", "luogo": "piazza-tasso", "x": -13.5, "z": -2.6, "gira": 60,
+      "aspetto": { "pelle": "#f3c9a4", "maglia": "#b05ad8", "pantaloni": "#3a3a5a", "capelli": "#1a1a1a", "capelliLunghi": true },
+      "frase": "Ciao {nome}! Hai visto la statua in mezzo alla piazza?",
+      "missione": {
+        "ordine": 220, "tipo": "porta", "tag": ["frazioni", "operazioni"], "destinatario": "nonna",
+        "richiesta": "{nome}, il Grande Timbro ha bloccato tutta la posta! Porti tu questa lettera 💌 a <b>Nonna Filomena</b>? È in piazza Lauro: segui corso Italia verso est.",
+        "obiettivo": "Porta la lettera 💌 a Nonna Filomena, in piazza Lauro",
+        "ritorno": "Una lettera per me? Che gioia! Leggiamola insieme dopo una domanda.",
+        "successo": "È l'invito a una festa in piazza Tasso! Però serve un palco: torna lì e aiuta <b>Beppe</b>, il carpentiere.",
+        "premio": { "monete": 12 },
+        "oggetto": { "icona": "💌", "nome": "Lettera" }
+      }
+    },
+    {
+      "id": "beppe", "nome": "Beppe il carpentiere", "icona": "🔨", "luogo": "piazza-tasso", "x": 3, "z": 6.2, "gira": 180,
+      "aspetto": { "pelle": "#f0b890", "maglia": "#e08a2a", "pantaloni": "#3a4a7a", "capelli": "#7a4a2a" },
+      "frase": "Con un buon martello si costruisce di tutto! Hai già provato nel tuo terreno, {nome}?",
+      "missione": {
+        "ordine": 230, "tipo": "raccogli", "tag": ["geometria", "frazioni"], "domande": 2,
+        "richiesta": "Devo montare il palco per la festa, ma ho perso i miei <b>4 martelli</b> 🔨 in giro per la piazza. Me li trovi? Poi mi servono <b>2 risposte giuste</b> per le misure.",
+        "obiettivo": "Trova i martelli 🔨 di Beppe ({n}/{tot})",
+        "ritorno": "Ecco i miei martelli! E ora, 2 risposte giuste per finire il palco.",
+        "successo": "Il palco è pronto! Manca solo il Grande Timbro: parla con <b>Samuel</b>, la guardia, vicino alla statua.",
+        "premio": { "monete": 15, "cristalli": 1 },
+        "oggetto": { "icona": "🔨", "nome": "Martello" },
+        "punti": [
+          { "luogo": "piazza-tasso", "x": -18, "z": 3.5 },
+          { "luogo": "piazza-tasso", "x": -11.5, "z": -14 },
+          { "luogo": "piazza-tasso", "x": 12, "z": -11 },
+          { "luogo": "piazza-tasso", "x": 19, "z": 0 }
+        ]
+      }
+    },
+    {
+      "id": "samuel", "nome": "Samuel", "icona": "🛡️", "luogo": "piazza-tasso", "x": 1, "z": -5.5, "gira": 0,
+      "aspetto": { "pelle": "#e8b890", "maglia": "#7a7a8a", "pantaloni": "#3a3a4a", "capelli": "#6a3a1a" },
+      "frase": "Tengo d'occhio il Grande Timbro. Prima aiuta gli altri, {nome}, poi pensiamo a lui.",
+      "missione": {
+        "ordine": 240, "tipo": "parla", "tag": ["veloce"], "domande": 3,
+        "richiesta": "Il <b>Grande Timbro</b> ascolta solo chi supera la prova della piazza: <b>3 risposte giuste</b>. Te la senti, {nome}?",
+        "obiettivo": "Supera la prova di Samuel 🛡️ ({n}/{tot})",
+        "ritorno": "Continuiamo la prova!",
+        "successo": "Prova superata! Ora puoi sfidare il <b>Grande Timbro</b>: ti aspetta qui vicino, sul pavimento azzurro. Forza!",
+        "premio": { "monete": 12 },
+        "dopo": "Hai superato la prova, {nome}. Il Grande Timbro ti aspetta!"
+      }
+    },
+    {
+      "id": "paolo", "nome": "Zio Paolo", "icona": "🎣", "luogo": "marina-piccola", "x": 14, "z": -4, "gira": -90,
+      "aspetto": { "pelle": "#d89a70", "maglia": "#2a6ab0", "pantaloni": "#f0e0b0", "capelli": "#1a1a1a", "scarpe": "#ffc928" },
+      "frase": "Senti che profumo di mare, {nome}!",
+      "missione": {
+        "ordine": 310, "tipo": "raccogli", "tag": ["operazioni", "frazioni"],
+        "richiesta": "Ehi {nome}, benvenuta a <b>Marina Piccola</b>! Un polpo enorme, <b>Polpone</b>, tiene ferme tutte le barche. Con un tentacolo ha anche rovesciato la mia cesta!<br><br>Mi riprendi i <b>6 pesci</b> 🐟? Guarda anche in fondo ai moli.",
+        "obiettivo": "Raccogli i pesci 🐟 di Zio Paolo ({n}/{tot})",
+        "ritorno": "La cesta è di nuovo piena! Una domanda e poi si festeggia.",
+        "successo": "Bravissima! Ora <b>Simone</b>, il barcaiolo, vuole vedere quanto sei veloce: è davanti alla biglietteria.",
+        "premio": { "monete": 14 },
+        "oggetto": { "icona": "🐟", "nome": "Pesce" },
+        "punti": [
+          { "luogo": "marina-piccola", "x": -12, "z": -29 },
+          { "luogo": "marina-piccola", "x": 8, "z": -32 },
+          { "luogo": "marina-piccola", "x": -17, "z": -13 },
+          { "luogo": "marina-piccola", "x": 17, "z": 8 },
+          { "luogo": "marina-piccola", "x": 2, "z": -17 },
+          { "luogo": "marina-piccola", "x": -14, "z": 6 }
+        ]
+      }
+    },
+    {
+      "id": "simone", "nome": "Simone", "icona": "🚤", "luogo": "marina-piccola", "x": -9, "z": 8, "gira": 180,
+      "aspetto": { "pelle": "#f0c098", "maglia": "#f4f4f0", "pantaloni": "#2a3a6a", "capelli": "#b07030" },
+      "frase": "Quando il mare è calmo, si vede il fondo!",
+      "missione": {
+        "ordine": 320, "tipo": "corsa", "tag": ["veloce"], "secondi": 55,
+        "richiesta": "{nome}, chi vuole salire sulla mia barca dev'essere veloce! Fai il <b>giro del porto</b>, moli compresi: passa in tutti gli <b>anelli</b> 🟡 in meno di <b>{secondi} secondi</b>!",
+        "obiettivo": "Vinci la corsa di Simone 🚤",
+        "ritorno": "Più veloce di un motoscafo! Manca solo una domanda.",
+        "successo": "Sei dei nostri! 🚤 <b>Serena</b>, davanti alla pescheria, ha bisogno di una mano.",
+        "premio": { "monete": 16 },
+        "punti": [
+          { "luogo": "marina-piccola", "x": -12, "z": -18 },
+          { "luogo": "marina-piccola", "x": -12, "z": -29 },
+          { "luogo": "marina-piccola", "x": -12, "z": -17 },
+          { "luogo": "marina-piccola", "x": 8, "z": -17 },
+          { "luogo": "marina-piccola", "x": 8, "z": -31 },
+          { "luogo": "marina-piccola", "x": 8, "z": -16 },
+          { "luogo": "marina-piccola", "x": 17, "z": -2 },
+          { "luogo": "marina-piccola", "x": 17, "z": 10 },
+          { "luogo": "marina-piccola", "x": 17, "z": -3 },
+          { "luogo": "marina-piccola", "x": 8.5, "z": -4 },
+          { "luogo": "marina-piccola", "x": 0, "z": 4 }
+        ]
+      }
+    },
+    {
+      "id": "serena", "nome": "Serena", "icona": "🐠", "luogo": "marina-piccola", "x": -1, "z": 10, "gira": 180,
+      "aspetto": { "pelle": "#f0c098", "maglia": "#5ac8c0", "pantaloni": "#f4f4f0", "capelli": "#a8542a", "capelliLunghi": true },
+      "frase": "Pesce freschissimo, {nome}! Appena arrivato!",
+      "missione": {
+        "ordine": 330, "tipo": "porta", "tag": ["frazioni", "geometria"], "destinatario": "emanuele",
+        "richiesta": "{nome}, <b>Zio Emanuele</b> vuole preparare una pizza speciale per Polpone, così diventa più gentile! Gli porti questo pacco 🦐? Sali la scalinata e segui corso Italia fino alla pizzeria.",
+        "obiettivo": "Porta il pacco 🦐 a Zio Emanuele, in pizzeria",
+        "ritorno": "Proprio quello che aspettavo! Una domanda e la pizza è pronta.",
+        "successo": "Ecco la pizza per Polpone! 🍕 Torna a Marina Piccola e parla con <b>Zia Anna</b>, tra i due moli.",
+        "premio": { "monete": 16, "cristalli": 1 },
+        "oggetto": { "icona": "🦐", "nome": "Pacco" }
+      }
+    },
+    {
+      "id": "anna", "nome": "Zia Anna", "icona": "⚓", "luogo": "marina-piccola", "x": 2.5, "z": -15.5, "gira": 0,
+      "aspetto": { "pelle": "#d09060", "maglia": "#1d3f80", "pantaloni": "#f4f4f0", "capelli": "#4a2a1a", "capelliLunghi": true },
+      "frase": "Appena Polpone si sposta, si salpa! Prima però aiuta gli altri al porto.",
+      "missione": {
+        "ordine": 340, "tipo": "parla", "tag": ["veloce"], "domande": 3,
+        "richiesta": "Per sfidare <b>Polpone</b> bisogna diventare capitane: servono <b>3 risposte giuste</b>. Pronta, {nome}?",
+        "obiettivo": "Diventa capitana con Zia Anna ⚓ ({n}/{tot})",
+        "ritorno": "Continuiamo: il mare ti aspetta!",
+        "successo": "Complimenti, <b>capitana {nome}</b>! ⚓ Polpone è sul pavimento azzurro, in mezzo al porto. Fagli vedere chi comanda!",
+        "premio": { "monete": 14 },
+        "dopo": "Capitana {nome}, Polpone ti aspetta in mezzo al porto!"
+      }
+    }
+  ]
+}

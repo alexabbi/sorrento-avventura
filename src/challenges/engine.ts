@@ -1,12 +1,15 @@
 import { Rng, randomSeed } from '../rng';
-import { ARGOMENTI_ATTIVI, MATERIE_ATTIVE, RIPASSO_DOPO } from '../config';
+import { PESO_ARGOMENTI_ATTIVI, RIPASSO_DOPO } from '../config';
+import { argomentiDi, attiviDi } from '../contenuti';
+import { eAttivo } from '../contenuti/formato';
+import { profilo, scegliProfilo } from '../profili';
+import type { ProfiloId } from '../profili';
+import { aggiorna, leggi } from '../salvataggi';
 import type { Challenge, Topic } from './types';
-import { mathTopics } from './topics-math';
-import { mathTopics2 } from './topics-math2';
-import { bankTopics } from './bank';
 
 /**
  * Motore delle sfide: sceglie la prossima domanda e tiene i progressi.
+ * Le domande e i progressi sono quelli del profilo attivo.
  * Non sa niente del gioco: il gioco chiede "una domanda con questi tag" e riceve una Challenge.
  *
  * Ripetizione dilazionata (scatole di Leitner, 1-5):
@@ -30,6 +33,7 @@ interface Review {
   seed: number;
   level: number;
   due: number;
+  item?: string;
 }
 export interface Progress {
   answered: number;
@@ -38,89 +42,83 @@ export interface Progress {
   history: HistoryItem[];
 }
 
-const KEY = 'miniera-progressi-v1';
-
-export const allTopics: Topic[] = [...mathTopics, ...mathTopics2, ...bankTopics()];
-
-export function activeTopics(): Topic[] {
-  return allTopics.filter(
-    (t) =>
-      MATERIE_ATTIVE.includes(t.materia) &&
-      (t.materia !== 'matematica' || ARGOMENTI_ATTIVI.length === 0 || ARGOMENTI_ATTIVI.includes(t.id))
-  );
-}
-
-export const topicById = (id: string) => allTopics.find((t) => t.id === id);
-
 function empty(): Progress {
   return { answered: 0, stats: {}, reviews: [], history: [] };
 }
 
-export function loadProgress(): Progress {
-  try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? { ...empty(), ...JSON.parse(raw) } : empty();
-  } catch {
-    return empty();
-  }
+let progress = empty();
+/** ultime domande scritte a mano già uscite: per un po' non si ripetono */
+let recenti: string[] = [];
+const MAX_RECENTI = 12;
+
+const loadProgress = (id: ProfiloId): Progress => ({ ...empty(), ...(leggi(id).progressi as Partial<Progress> | null) });
+
+function saveProgress() {
+  aggiorna(profilo().id, { progressi: progress });
 }
 
-let progress = loadProgress();
-
-export function saveProgress() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(progress));
-  } catch {
-    /* spazio pieno o modalità privata: pazienza */
-  }
+/** Cambia giocatrice: da qui in poi domande e progressi sono i suoi. */
+export function attivaProfilo(id: ProfiloId) {
+  scegliProfilo(id);
+  progress = loadProgress(id);
+  recenti = [];
 }
 
-export const getProgress = () => progress;
-export function replaceProgress(p: Progress) {
-  progress = { ...empty(), ...p };
-  saveProgress();
-}
-export function resetProgress() {
-  progress = empty();
-  saveProgress();
+/** Progressi di un profilo, anche diverso da quello attivo (area genitori). */
+export const getProgress = (id: ProfiloId): Progress => (id === profilo().id ? progress : loadProgress(id));
+
+export function resetProgress(id: ProfiloId) {
+  if (id === profilo().id) progress = empty();
+  aggiorna(id, { progressi: empty() });
 }
 
 /** quota di domande (con risposta numerica) da scrivere col tastierino invece di sceglierla */
 const INPUT_SHARE = 0.35;
 
-function build(topic: Topic, seed: number, level: number): Challenge {
-  const { answer, exact, unit, ...g } = topic.generate(new Rng(seed), level);
+function build(topic: Topic, seed: number, level: number, item?: string): Challenge {
+  const { answer, exact, unit, ...g } = topic.generate(new Rng(seed), level, item);
   // deciso dal seme: una domanda ripassata torna nello stesso formato
   const typed = answer !== undefined && new Rng(seed ^ 0x5bd1e995).next() < INPUT_SHARE;
   return { ...g, topic: topic.id, seed, level, input: typed ? { answer: answer!, exact: !!exact, unit: unit ?? '' } : undefined };
 }
 
-/** La prossima domanda adatta ai tag richiesti (un tag qualsiasi basta). */
+/** Segna la domanda come appena uscita. */
+function uscita(ch: Challenge): Challenge {
+  if (ch.item) recenti = [ch.item, ...recenti.filter((x) => x !== ch.item)].slice(0, MAX_RECENTI);
+  return ch;
+}
+
+/** Scelta pesata: gli argomenti deboli escono più spesso, quelli in argomenti-attivi.json ancora di più. */
+function scegli(pool: Topic[]): Topic {
+  const attivi = attiviDi(profilo().id);
+  const weights = pool.map((t) => (6 - (progress.stats[t.id]?.box ?? 1)) * (eAttivo(t, attivi) ? PESO_ARGOMENTI_ATTIVI : 1));
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < pool.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return pool[i];
+  }
+  return pool[pool.length - 1];
+}
+
+/** La prossima domanda adatta ai tag richiesti (un tag qualsiasi basta; chi non ha tag va sempre bene). */
 export function nextChallenge(tags: string[], level: number): Challenge {
-  let pool = activeTopics().filter((t) => t.tags.some((x) => tags.includes(x)));
-  if (pool.length === 0) pool = activeTopics();
-  if (pool.length === 0) pool = [...mathTopics, ...mathTopics2];
+  const tutti = argomentiDi(profilo().id);
+  let pool = tutti.filter((t) => t.tags.length === 0 || t.tags.some((x) => tags.includes(x)));
+  if (pool.length === 0) pool = tutti;
 
   // 1) c'è una domanda sbagliata da ripassare?
   const idx = progress.reviews.findIndex((r) => r.due <= progress.answered && pool.some((t) => t.id === r.topic));
   if (idx >= 0) {
     const r = progress.reviews.splice(idx, 1)[0];
     saveProgress();
-    return build(topicById(r.topic)!, r.seed, r.level);
+    return uscita(build(pool.find((t) => t.id === r.topic)!, r.seed, r.level, r.item));
   }
 
-  // 2) altrimenti scelta pesata: gli argomenti deboli escono più spesso
-  const weights = pool.map((t) => 6 - (progress.stats[t.id]?.box ?? 1));
-  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
-  let topic = pool[0];
-  for (let i = 0; i < pool.length; i++) {
-    r -= weights[i];
-    if (r <= 0) {
-      topic = pool[i];
-      break;
-    }
-  }
-  return build(topic, randomSeed(), level);
+  // 2) altrimenti una nuova, evitando quelle appena uscite e quelle già in attesa di ripasso
+  const evita = new Set([...recenti, ...progress.reviews.map((r) => r.item)]);
+  let ch = build(scegli(pool), randomSeed(), level);
+  for (let i = 0; i < 20 && ch.item && evita.has(ch.item); i++) ch = build(scegli(pool), randomSeed(), level);
+  return uscita(ch);
 }
 
 const plain = (html: string) =>
@@ -141,7 +139,7 @@ export function recordAnswer(ch: Challenge, ok: boolean) {
   } else {
     s.ko++;
     s.box = 1;
-    progress.reviews.push({ topic: ch.topic, seed: ch.seed, level: ch.level, due: progress.answered + RIPASSO_DOPO });
+    progress.reviews.push({ topic: ch.topic, seed: ch.seed, level: ch.level, due: progress.answered + RIPASSO_DOPO, item: ch.item });
   }
   progress.history.unshift({ t: Date.now(), topic: ch.topic, ok, text: plain(ch.prompt) });
   progress.history = progress.history.slice(0, 200);

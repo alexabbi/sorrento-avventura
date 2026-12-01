@@ -3,7 +3,7 @@ import type { Topic } from './types';
 import { F, Frac, H, choices, ensure, fracWrong, gcd, intWrong, key, lcm, pow, properReduced } from './frac';
 
 /**
- * Matematica di seconda media, 1° quadrimestre:
+ * Generatori di matematica:
  * frazioni, operazioni con le frazioni, aree di rettangoli e quadrati.
  * Ogni generatore produce domande sempre diverse; `level` (1-3) allarga i numeri.
  */

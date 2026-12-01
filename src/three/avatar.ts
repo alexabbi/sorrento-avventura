@@ -56,6 +56,10 @@ export class Avatar {
   private armR: THREE.Group;
   private hatSlot = new THREE.Group();
   private phase = 0;
+  private arma = new THREE.Group();
+  private scudo = new THREE.Group();
+  /** secondi che mancano alla fine del colpo */
+  private colpo = 0;
 
   constructor(look: AvatarLook) {
     this.root.add(this.body);
@@ -90,9 +94,12 @@ export class Avatar {
       a.add(h);
     }
     const faceMat = new THREE.MeshStandardMaterial({ map: face(), color: look.skin, roughness: 0.6 });
-    const head = box(0.72, 0.72, 0.72, [skin, skin, skin, skin, faceMat, skin]);
+    // il viso è un foglio sottile davanti alla testa: con un materiale per lato la testa costerebbe 6 disegni
+    const head = box(0.72, 0.72, 0.72, skin);
     head.position.y = 2.07;
-    this.body.add(head);
+    const viso = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.72), faceMat);
+    viso.position.set(0, 2.07, 0.365);
+    this.body.add(head, viso);
     const top = box(0.78, 0.22, 0.78, hair);
     top.position.set(0, 2.47, -0.02);
     this.body.add(top);
@@ -104,6 +111,10 @@ export class Avatar {
       tail.position.set(0, 1.85, -0.5);
       this.body.add(tail);
     }
+    this.arma.position.set(0, -0.9, 0.2);
+    this.armR.add(this.arma);
+    this.scudo.position.set(-0.28, -0.6, 0.1);
+    this.armL.add(this.scudo);
     this.hatSlot.position.y = 2.58;
     this.body.add(this.hatSlot);
   }
@@ -123,6 +134,35 @@ export class Avatar {
     this.armL.rotation.x = -a;
     this.armR.rotation.x = a;
     this.body.position.y = Math.abs(Math.cos(this.phase)) * 0.08 * speed;
+  }
+
+  /** Fa vedere l'attacco: il braccio destro scatta in avanti. Va chiamata dopo animate(). */
+  fendente(dt: number, via = false) {
+    if (via) this.colpo = 0.28;
+    if (this.colpo <= 0) return;
+    this.colpo = Math.max(0, this.colpo - dt);
+    this.armR.rotation.x = -2.6 + (1 - this.colpo / 0.28) * 2.2;
+  }
+
+  /** Mostra l'equipaggiamento: id degli oggetti del negozio, null = niente. */
+  impugna(spada: string | null, scudo: string | null) {
+    const pezzo = (g: THREE.Group, w: number, h: number, d: number, c: number, x = 0, y = 0, z = 0) => {
+      const b = box(w, h, d, mat(c));
+      b.position.set(x, y, z);
+      g.add(b);
+    };
+    this.arma.clear();
+    this.scudo.clear();
+    if (spada) {
+      const lama = spada === 'spada-diamante' ? 0x5ae2f0 : spada === 'spada-ferro' ? 0xd0d4dc : 0xc08a50;
+      pezzo(this.arma, 0.14, 0.14, 0.4, 0x5a3a20);
+      pezzo(this.arma, 0.55, 0.14, 0.12, 0xffc928, 0, 0, 0.22);
+      pezzo(this.arma, 0.2, 0.1, 1.2, lama, 0, 0, 0.88);
+    }
+    if (scudo) {
+      pezzo(this.scudo, 0.14, 1, 0.85, scudo === 'scudo-ferro' ? 0xb0b6c2 : 0x9a6233);
+      pezzo(this.scudo, 0.18, 0.35, 0.35, 0xffc928);
+    }
   }
 
   wave(t: number) {
@@ -154,6 +194,10 @@ export class Avatar {
       add(0.22, 0.3, 0.1, 0x2a2a30, 0.26, 0.1, 0);
       add(0.12, 0.18, 0.11, 0xffa0b4, -0.26, 0.08, 0.01);
       add(0.12, 0.18, 0.11, 0xffa0b4, 0.26, 0.08, 0.01);
+    } else if (id === 'fiocco') {
+      add(0.34, 0.3, 0.14, 0xff5a9a, -0.28, 0.06, 0.2);
+      add(0.34, 0.3, 0.14, 0xff5a9a, 0.28, 0.06, 0.2);
+      add(0.2, 0.18, 0.18, 0xffc0d8, 0, 0.05, 0.2);
     }
   }
 }
