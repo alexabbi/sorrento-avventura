@@ -40,7 +40,8 @@ Da fare in Claude Code, una fase alla volta. Alla fine di ogni fase: test, build
 - [x] Motore pronto a crescere: ogni livello ha zone, missioni e boss suoi; terreno ad altezze diverse.
 - [x] Livello 2: piazza Tasso (4 missioni, boss il Grande Timbro).
 - [x] Livello 3: Marina Piccola, in basso, con la scalinata (4 missioni, boss Polpone).
-- [ ] Prossime zone: Vallone dei Mulini, Marina Grande…
+- [x] Livello 4: Vallone dei Mulini, in basso a ovest di piazza Tasso (4 missioni con abitanti di fantasia, boss Limoncione).
+- [ ] Prossime zone: Marina Grande, via San Cesareo…
 - [x] Personaggi delle zone nuove scelti da Alessandro: Samuel, Simone, Serena e Zia Anna.
 - [ ] Altri personaggi su richiesta (amici e familiari).
 - [ ] Nuovi argomenti ogni volta che le bambine studiano qualcosa (procedura in `CLAUDE.md`).

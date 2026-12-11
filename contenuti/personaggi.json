@@ -334,6 +334,63 @@
         "premio": { "monete": 14 },
         "dopo": "Capitana {nome}, Polpone ti aspetta in mezzo al porto!"
       }
+    },
+    {
+      "id": "ciro", "nome": "Mastro Ciro", "icona": "🌾", "luogo": "vallone", "x": 4, "z": -5, "gira": 90,
+      "aspetto": { "pelle": "#e0a880", "maglia": "#f4f0e4", "pantaloni": "#6a5a40", "capelli": "#d8d8d8", "scarpe": "#5a3a20" },
+      "frase": "Il mio mulino macinava la farina per tutta Sorrento!",
+      "missione": {
+        "ordine": 410, "tipo": "raccogli", "tag": ["operazioni", "frazioni"],
+        "richiesta": "Benvenuta nel <b>Vallone dei Mulini</b>, {nome}! Sono Mastro Ciro, il mugnaio. Un limone gigante, <b>Limoncione</b>, ha bloccato la ruota del mulino e ha sparpagliato i miei sacchi di farina!<br><br>Me li riporti? Sono <b>6 sacchi</b> 🌾, anche tra gli alberi in fondo al vallone.",
+        "obiettivo": "Raccogli i sacchi di farina 🌾 di Mastro Ciro ({n}/{tot})",
+        "ritorno": "Tutti i sacchi! Una domanda e il mugnaio è contento.",
+        "successo": "Grazie, {nome}! Ora vai da <b>Rosetta</b>, vicino al ponticello sul ruscello: ha raccolto qualcosa di buono.",
+        "premio": { "monete": 16 },
+        "oggetto": { "icona": "🌾", "nome": "Sacco di farina" },
+        "punti": [{ "luogo": "vallone", "x": -19, "z": -12 }, { "luogo": "vallone", "x": -6, "z": -14 }, { "luogo": "vallone", "x": 18, "z": -14 }, { "luogo": "vallone", "x": 16, "z": 13 }, { "luogo": "vallone", "x": -13, "z": 19 }, { "luogo": "vallone", "x": -19, "z": 12 }]
+      }
+    },
+    {
+      "id": "rosetta", "nome": "Rosetta", "icona": "🍓", "luogo": "vallone", "x": -7, "z": 4, "gira": 0,
+      "aspetto": { "pelle": "#f0c098", "maglia": "#e0453c", "pantaloni": "#3f7a5a", "capelli": "#6a3a1a", "capelliLunghi": true },
+      "frase": "Nel vallone crescono le fragoline più dolci, all'ombra delle felci.",
+      "missione": {
+        "ordine": 420, "tipo": "porta", "tag": ["frazioni", "geometria"], "destinatario": "nonna",
+        "richiesta": "{nome}, ho raccolto un cestino di <b>fragoline</b> 🍓 per <b>Nonna Filomena</b>: ci farà una crostata per tutto il vallone! Gliela porti? Sali la scala, attraversa piazza Tasso e segui corso Italia fino a piazza Lauro.",
+        "obiettivo": "Porta le fragoline 🍓 a Nonna Filomena, in piazza Lauro",
+        "ritorno": "Che profumo di bosco! Una domanda e la crostata va in forno.",
+        "successo": "La crostata è in forno! 🥧 Torna al Vallone dei Mulini: <b>Totò</b>, accanto alla panchina, vuole sfidarti.",
+        "premio": { "monete": 18, "cristalli": 1 },
+        "oggetto": { "icona": "🍓", "nome": "Cestino di fragoline" }
+      }
+    },
+    {
+      "id": "toto", "nome": "Totò", "icona": "👟", "luogo": "vallone", "x": 12, "z": -7, "gira": -90,
+      "aspetto": { "pelle": "#d89a70", "maglia": "#ffc928", "pantaloni": "#2a3a6a", "capelli": "#2a1a10" },
+      "frase": "Conosco ogni sasso di questo vallone!",
+      "missione": {
+        "ordine": 430, "tipo": "corsa", "tag": ["veloce"], "secondi": 60,
+        "richiesta": "{nome}, io faccio il giro del vallone più veloce di una lepre! Prova tu: passa in tutti gli <b>anelli</b> 🟡 in meno di <b>{secondi} secondi</b>. Attenta agli alberi e alle rocce!",
+        "obiettivo": "Vinci la corsa di Totò 👟",
+        "ritorno": "Più veloce di una lepre! Manca solo una domanda.",
+        "successo": "Che gambe! 👟 Adesso vai da <b>Assunta</b>, la guardiana del vallone: ti aspetta davanti al limone, vicino alle rocce.",
+        "premio": { "monete": 18 },
+        "punti": [{ "luogo": "vallone", "x": -2, "z": 4 }, { "luogo": "vallone", "x": -12, "z": 10 }, { "luogo": "vallone", "x": -19, "z": 2 }, { "luogo": "vallone", "x": -18, "z": -8 }, { "luogo": "vallone", "x": -6, "z": -14 }, { "luogo": "vallone", "x": 8, "z": -14 }, { "luogo": "vallone", "x": 18, "z": -6 }, { "luogo": "vallone", "x": 18, "z": 10 }, { "luogo": "vallone", "x": 12, "z": 19 }, { "luogo": "vallone", "x": -4, "z": 19 }, { "luogo": "vallone", "x": -6, "z": 8 }, { "luogo": "vallone", "x": 3, "z": 3 }]
+      }
+    },
+    {
+      "id": "assunta", "nome": "Assunta", "icona": "🗝️", "luogo": "vallone", "x": 16, "z": 6, "gira": -90,
+      "aspetto": { "pelle": "#e8b088", "maglia": "#4a6a3a", "pantaloni": "#5a4030", "capelli": "#9a9a9a", "capelliLunghi": true },
+      "frase": "Il vallone è antico e silenzioso: ascolta il ruscello.",
+      "missione": {
+        "ordine": 440, "tipo": "parla", "tag": ["veloce"], "domande": 3,
+        "richiesta": "Sono Assunta, la guardiana del vallone. Per sfidare <b>Limoncione</b> serve una testa più fresca della sua: dammi <b>3 risposte giuste</b>, {nome}!",
+        "obiettivo": "Diventa guardiana del vallone con Assunta 🗝️ ({n}/{tot})",
+        "ritorno": "Continuiamo: il vallone ti ascolta.",
+        "successo": "Brava, <b>guardiana {nome}</b>! 🗝️ Limoncione è sul prato giallo, vicino agli alberi in fondo. Fai girare di nuovo il mulino!",
+        "premio": { "monete": 16 },
+        "dopo": "Guardiana {nome}, Limoncione ti aspetta sul prato giallo!"
+      }
     }
   ]
 }
