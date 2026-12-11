@@ -205,10 +205,10 @@ Riprese dai giochi precedenti (L'Isola dei Numeri, L'Isola dei Fossili), più co
 ## Stato attuale
 
 Fasi 1-4 sviluppate; fase 5 avviata e sempre aperta. Fase 1: profili (`src/profili.ts`), salvataggi separati, contenuti in `contenuti/`.
-Fase 2: il mondo è Sorrento, costruito dai dati (9 luoghi, 20 personaggi, 18 missioni). Boss: il sindaco (livello 1),
-il Grande Timbro (livello 2, piazza Tasso) e Polpone (livello 3, Marina Piccola).
+Fase 2: il mondo è Sorrento, costruito dai dati (10 luoghi, 24 personaggi, 22 missioni). Boss: il sindaco (livello 1),
+il Grande Timbro (livello 2, piazza Tasso), Polpone (livello 3, Marina Piccola) e Limoncione (livello 4, Vallone dei Mulini,
+in basso a ovest di piazza Tasso, con la scala).
 Il sindaco è un personaggio comico di fantasia: niente nome, somiglianze o riferimenti a persone reali.
-C'è anche il modello `limone`, non usato, pronto per un altro boss.
 Salendo di livello le domande di matematica diventano più difficili (fino al livello 3).
 I blocchi fissi sono una sola `InstancedMesh`, per i telefoni. La mappa è di fantasia: va rivista con Alessandro.
 Fase 3: terreno personale in fondo a corso Italia, materiali da raccogliere o comprare (salvataggio versione 5).
